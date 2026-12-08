@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>auto_handeye_calibration</name>
+  <version>0.1.0</version>
+  <description>
+    Automatic hand-eye calibration for any MoveIt 2 arm: generates sample poses around a centre pose,
+    previews them in RViz, checks IK/collision, executes them safely through MoveIt services/actions,
+    records robot and camera-to-target TF, and solves eye-on-base / eye-in-hand calibration with quality
+    metrics. Includes an optional ArUco/AprilTag/ChArUco detector node, a board generator and a CLI.
+  </description>
+  <maintainer email="patrickzhu616@gmail.com">Patrick-zhu</maintainer>
+  <author email="patrickzhu616@gmail.com">Patrick-zhu</author>
+  <license>Apache-2.0</license>
+  <url type="repository">https://github.com/Patrick-zhuyanxun/auto_handeye_calibration</url>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>shape_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <exec_depend>moveit_msgs</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>moveit_ros_visualization</exec_depend>  <!-- RobotState / Trajectory displays in the RViz config -->
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-pil</exec_depend>
+  <exec_depend>python3-pyqt5</exec_depend>
+  <!-- Optional, imported lazily: easy_handeye2_msgs (sample_mode=easy_handeye2).
+       Needed at run time but not a dependency of this package: a MoveIt 2 move_group for the robot. -->
+
+  <test_depend>python3-pytest</test_depend>
+  <test_depend>python3-scipy</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

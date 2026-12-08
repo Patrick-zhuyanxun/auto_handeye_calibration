@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Patrick-zhu
+# Example profile: FANUC CRX-30iA with fanuc_moveit_config (group manipulator, base_link -> flange),
+# fixed camera looking at a board bolted to the flange (eye_on_base), built-in detector.
+# Load in the GUI (General settings -> Load profile) or: ros2 launch ... profile:=<this file>
+# execute_motion is never part of a profile.
+format: auto_handeye_calibration/profile
+version: 2
+detection:
+  tf_source: builtin                     # run the built-in detector inside the GUI process
+  image_topic: /rgb/image_raw            # set to your camera topics
+  camera_info_topic: /rgb/camera_info
+  tracking_base_frame: rgb_camera_link   # camera optical frame (= image header frame_id)
+  tracking_marker_frame: calibration_target
+  detector_min_markers: 4
+  detector_max_rms_px: 1.0
+  tf_max_age: 0.5
+  stable_window: 1.0
+  stable_translation_mm: 0.5
+  stable_rotation_deg: 0.1
+  target:
+    type: grid
+    dictionary: DICT_APRILTAG_36h11
+    rows: 4
+    cols: 6
+    marker_size: 0.04      # MEASURED printed marker edge [m]
+    separation: 0.01
+    first_id: 0
+    min_markers: 4
+    max_reprojection_px: 1.0
+control:
+  move_group_name: manipulator
+  base_frame: base_link
+  tool_frame: flange
+  joint_names: [J1, J2, J3, J4, J5, J6]
+  robot_base_frame: base_link
+  robot_effector_frame: flange
+  ik_timeout: 0.1
+  velocity_scaling: 0.1
+  acceleration_scaling: 0.1
+  settle_time: 1.0
+  joint_jump_threshold_deg: 90.0
+  # user joint range tighter than the URDF (deg): example, J6 kept within +-90 deg to protect wrist hoses
+  joint_limits_override: {J6: [-90, 90]}
+  sample_mode: builtin
+  sampling: {mode: random, seed: 0, grid_levels: 2, translation_frame: base, pivot: [0.0, 0.0, 0.0], order: true}
+general:
+  setup: eye_on_base
+  solver_method: park
+  language: zh_TW

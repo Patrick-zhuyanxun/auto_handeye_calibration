@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Patrick-zhu
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Help Height: 0
+    Property Tree Widget:
+      Expanded: ~
+      Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Reference Frame: <Fixed Frame>
+      Cell Size: 0.25
+      Plane Cell Count: 16
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: Current robot (RobotModel)
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+      Visual Enabled: true
+      Collision Enabled: false
+      Alpha: 1
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Sample poses (MarkerArray)
+      Enabled: true
+      Topic:
+        Value: /auto_handeye_calibration/markers
+        Depth: 5
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Value: true
+    - Class: moveit_rviz_plugin/RobotState
+      Name: Selected pose ghost (RobotState)
+      Enabled: true
+      Robot Description: robot_description
+      Robot State Topic: /auto_handeye_calibration/ghost_state
+      Robot Alpha: 0.5
+      Show All Links: true
+      Show Highlights: true
+      Visual Enabled: true
+      Collision Enabled: false
+      Value: true
+    - Class: moveit_rviz_plugin/Trajectory
+      Name: All ghosts (Trajectory, Show Trail)
+      Enabled: true
+      Robot Description: robot_description
+      Trajectory Topic: /auto_handeye_calibration/ghost_trajectory
+      Show Trail: true
+      Trail Step Size: 1
+      Loop Animation: false
+      State Display Time: 0.05 s
+      Interrupt Display: true
+      Robot Alpha: 0.25
+      Show Robot Visual: true
+      Show Robot Collision: false
+      Color Enabled: true
+      Robot Color: 150; 200; 255
+      Value: true
+    - Class: moveit_rviz_plugin/Trajectory
+      Name: Planned path (Trajectory)
+      Enabled: true
+      Robot Description: robot_description
+      Trajectory Topic: /auto_handeye_calibration/planned_path
+      Show Trail: false
+      Loop Animation: true
+      State Display Time: REALTIME
+      Interrupt Display: true
+      Robot Alpha: 0.6
+      Show Robot Visual: true
+      Show Robot Collision: false
+      Color Enabled: false
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: base_link
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 3.5
+      Focal Point:
+        X: 0.5
+        Y: 0
+        Z: 0.6
+      Pitch: 0.45
+      Yaw: 0.8
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+Window Geometry:
+  Height: 900
+  Width: 1400
+  Displays:
+    collapsed: false

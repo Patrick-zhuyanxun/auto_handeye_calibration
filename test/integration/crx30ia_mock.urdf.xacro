@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: Apache-2.0 / Copyright 2026 Patrick-zhu -->
+<!-- TEST ONLY: CRX-30iA kinematics from fanuc_crx_description + plain mock ros2_control
+     (mock_components/GenericSystem, J1..J6 only, no GPIO / force sensor). -->
+<robot name="crx30ia" xmlns:xacro="http://wiki.ros.org/xacro">
+  <xacro:arg name="j2" default="0.3"/>
+  <xacro:arg name="j3" default="-0.3"/>
+  <xacro:arg name="j5" default="-1.2"/>
+  <xacro:include filename="$(find fanuc_crx_description)/urdf/crx30ia_urdf_macro.xacro"/>
+  <link name="world"/>
+  <link name="end_effector"/>
+  <xacro:crx30ia parent="world" child="end_effector">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:crx30ia>
+  <xacro:macro name="mock_joint" params="name init">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${init}</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+  <ros2_control name="crx30ia_mock" type="system">
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+    </hardware>
+    <xacro:mock_joint name="J1" init="0.0"/>
+    <xacro:mock_joint name="J2" init="$(arg j2)"/>
+    <xacro:mock_joint name="J3" init="$(arg j3)"/>
+    <xacro:mock_joint name="J4" init="0.0"/>
+    <xacro:mock_joint name="J5" init="$(arg j5)"/>
+    <xacro:mock_joint name="J6" init="0.0"/>
+  </ros2_control>
+</robot>
